@@ -1,41 +1,96 @@
-# ==================== Python ====================
-__pycache__/
-*.py[cod]
-*.egg-info/
-.pytest_cache/
-.coverage
-htmlcov/
+# ==================== 01. 通用 ====================
 
-# ==================== Python 虚拟环境 ====================
-.venv/
-venv/
-
-# ==================== Django ====================
-*.sqlite3
-*.sqlite3-journal
-backend/media/
-backend/staticfiles/
-
-# ==================== 环境变量 ====================
-.env
-.env.*
-!.env.example
-
-# ==================== 日志 ====================
-*.log
-backend/logs/
-
-# ==================== Frontend ====================
-node_modules/
-frontend/dist/
-frontend/.vite/
-frontend/coverage/
-
-# ==================== IDE ====================
-.idea/
-.vscode/
-
-# ==================== Operating System ====================
+# 系统文件
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# 临时文件
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+
+# 日志
+*.log
+
+
+# ==================== 02. 环境变量 ====================
+
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+
+# ==================== 03. Python ====================
+
+# 缓存
+__pycache__/
+*.py[cod]
+
+# 虚拟环境
+.venv/
+venv/
+
+# 构建产物
+*.egg-info/
+/backend/build/
+/backend/dist/
+
+# 测试与代码检查
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+
+# ==================== 04. Django ====================
+
+# 本地数据库
+/backend/db.sqlite3
+/backend/db.sqlite3-journal
+
+# 运行日志
+/backend/logs/
+
+# 用户上传文件
+/backend/media/
+
+# 静态文件收集目录
+/backend/staticfiles/
+
+
+# ==================== 05. Vue ====================
+
+# 项目依赖
+/frontend/node_modules/
+
+# 构建产物
+/frontend/dist/
+
+# 缓存
+/frontend/.vite/
+/frontend/.eslintcache
+/frontend/.stylelintcache
+
+# 测试覆盖率
+/frontend/coverage/
+
+
+# ==================== 06. IDE ====================
+
+# PyCharm
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+
+# ==================== 07. 项目文档 ====================
+
+/docs/local/
