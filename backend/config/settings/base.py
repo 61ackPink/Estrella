@@ -84,4 +84,7 @@ REST_FRAMEWORK = {
 
     # 未登录时 request.user 为 None，避免加载已移除的 Django Auth 匿名用户模型。
     "UNAUTHENTICATED_USER": None,
+
+    # 全局异常处理器
+    "EXCEPTION_HANDLER": "estrella.common.responses.handlers.exception_handler",
 }
