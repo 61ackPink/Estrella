@@ -10,9 +10,14 @@ from django.core.exceptions import ImproperlyConfigured
 from .base import *
 from .env import get_required_env
 
+from estrella.common.logger import get_logging_config
+
 
 # 关闭调试
 DEBUG = False
+
+# 生产环境日志
+LOGGING = get_logging_config(debug=DEBUG)
 
 # Django 检查的是请求发往哪个后端主机。只填域名或 IP，不带协议、端口和路径。
 # 例如 "api.example.com, admin.example.com" 会拆成两个主机名。

@@ -94,3 +94,10 @@ htmlcov/
 # ==================== 07. 项目文档 ====================
 
 /docs/local/
+
+# 个人调试脚本
+/backend/scripts/*
+
+# 保留调试环境初始化文件
+!/backend/scripts/__init__.py
+!/backend/scripts/setup_django.py
