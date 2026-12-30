@@ -10,7 +10,7 @@ from django.core.exceptions import ImproperlyConfigured
 from .base import *
 from .env import get_required_env
 
-from estrella.common.utils.logger import get_logging_config
+from estrella.common.logger import get_logging_config
 
 
 # 关闭调试

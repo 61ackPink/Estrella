@@ -7,7 +7,7 @@
 """
 from .base import *
 
-from estrella.common.utils.logger import get_logging_config
+from estrella.common.logger import get_logging_config
 
 # 开启调试
 DEBUG = True

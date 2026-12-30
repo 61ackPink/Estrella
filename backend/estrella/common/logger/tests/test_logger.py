@@ -10,7 +10,7 @@ import logging
 
 from django.test import SimpleTestCase
 
-from estrella.common.utils.logger import (
+from estrella.common.logger import (
     SUCCESS_LEVEL,
     EstrellaLogger,
     get_logger,
@@ -104,3 +104,24 @@ class LoggerTests(SimpleTestCase):
         config = get_logging_config()
 
         self.assertFalse(config["loggers"]["estrella"]["propagate"])
+
+    def test_business_logger(self):
+        """下游业务模块自动接入项目日志"""
+        logger = get_logger("business.apps.vehicles")
+
+        self.assertEqual(
+            logger.name,
+            "estrella.business.apps.vehicles",
+        )
+
+    def test_avoid_duplicate_prefix(self):
+        """避免重复添加项目名前缀"""
+        logger = get_logger("estrella.apps.users")
+
+        self.assertEqual(logger.name, "estrella.apps.users")
+
+    def test_script_logger(self):
+        """独立脚本接入项目日志"""
+        logger = get_logger("__main__")
+
+        self.assertEqual(logger.name, "estrella.__main__")

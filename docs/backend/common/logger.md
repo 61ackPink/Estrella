@@ -1,4 +1,4 @@
-# Utils 公共工具
+# Logger 终端日志组件
 
 ## 1. 终端日志工具
 
@@ -7,7 +7,7 @@
 ### 1.1 基本使用
 
 ```python
-from estrella.common.utils.logger import get_logger
+from estrella.common.logger import get_logger
 
 logger = get_logger(__name__)
 ```
@@ -60,7 +60,8 @@ logger.info("正在处理用户信息，用户ID=%s", user_id)
 | Rich 异常堆栈 | 开启 | 关闭 |
 | 局部变量展示 | 关闭 | 关闭 |
 
-当前日志配置适用于 estrella 命名空间下的模块。
+通过 get_logger(__name__) 获取日志对象时，组件会自动将非 estrella
+命名空间的模块纳入统一日志管理，下游业务无需额外配置。
 
 ### 1.7 使用规范
 
@@ -74,6 +75,11 @@ logger.info("正在处理用户信息，用户ID=%s", user_id)
 
 在 backend 目录执行：
 
+# 单独测试日志组件
 ```bash
-python manage.py test estrella.common.utils.tests -v 2
+python manage.py test estrella.common.logger.tests -v 2
+```
+# 测试全部公共组件
+```bash
+python manage.py test estrella.common -v 2
 ```
