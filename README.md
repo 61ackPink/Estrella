@@ -1,52 +1,78 @@
 # Estrella
 
-Estrella 是一个基于 Django REST Framework 的前后端分离通用基础工程，
-旨在为业务系统提供统一的用户认证、权限管理、日志管理等基础能力。
-
-支持独立运行、独立维护，并通过 Git Upstream 机制为业务项目提供持续更新。
-
-## 项目状态
-
-项目初始化阶段，开发中。
-
-## 功能规划
-
-- [ ] 用户管理
-- [ ] 身份认证
-- [ ] RBAC 权限管理
-- [ ] 日志管理
-- [ ] 公共基础组件
-- [ ] 业务模块扩展
-- [ ] 前端管理系统
+Estrella 是一个基于 Django REST Framework 的通用基础工程，
+为业务系统提供可复用的公共组件、用户认证、权限管理及日志管理能力。
 
 ## 技术栈
 
-### 后端
-
-- Python
-- Django
+- Python 3.12
+- Django 5.2
 - Django REST Framework
-- MySQL
+- MySQL 8.0
+- Vue 3（规划中）
 
-### 前端
+## 功能进度
 
-待确定。
+- [x] 基础工程搭建
+- [x] 多环境配置
+- [x] 统一响应及异常处理
+- [x] 通用分页组件
+- [x] 终端日志组件
+- [ ] 用户管理
+- [ ] 身份认证
+- [ ] RBAC 权限管理
+- [ ] 业务日志管理
+- [ ] 前端管理系统
 
-## 目录结构
+## 项目结构
 
 ```text
 Estrella/
-├── backend/        # 后端工程
-├── frontend/       # 前端工程
-├── docs/           # 项目文档
-├── .gitignore      # Git 忽略规则
-└── README.md       # 项目说明
+├── backend/          # 后端工程
+├── frontend/         # 前端工程（规划中）
+├── docs/             # 项目文档
+├── CHANGELOG.md      # 版本记录
+└── README.md
 ```
 
-## 设计原则
+## 快速启动
 
-- 基础功能与业务功能分离
-- 基础工程独立开发与维护
-- 业务模块通过预留机制进行扩展
-- 减少业务项目对基础源码的修改
-- 支持基础工程的持续升级
+### 安装依赖
+
+```bash
+cd backend
+python -m pip install -r requirements.txt
+```
+
+### 配置环境变量
+
+```bash
+cp .env.example .env
+```
+
+提前创建 MySQL 数据库及专属账户，填写 .env 中的 Django 密钥和数据库配置。
+
+### 启动服务
+
+```bash
+python manage.py check
+python manage.py runserver
+```
+
+### 自动化测试
+
+```bash
+python manage.py test estrella.common -v 2
+```
+
+## 组件文档
+
+- [统一响应与异常处理](docs/backend/common/responses.md)
+- [通用分页组件](docs/backend/common/pagination.md)
+- [终端日志组件](docs/backend/common/logger.md)
+
+## 更新记录
+
+详见 [CHANGELOG.md](CHANGELOG.md)。
+
+> 当前项目处于开发阶段，尚未提供完整的身份认证与权限控制。
