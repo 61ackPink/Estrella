@@ -92,4 +92,9 @@ def get_logging_config(debug: bool = False) -> dict:
 
 def get_logger(name: str) -> EstrellaLogger:
     """获取当前模块的日志对象"""
+
+    # 非 Estrella 模块统一纳入项目日志管理
+    if name != "estrella" and not name.startswith("estrella."):
+        name = f"estrella.{name}"
+
     return EstrellaLogger(logging.getLogger(name), {})

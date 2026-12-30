@@ -18,7 +18,7 @@ from rest_framework.views import (
 from .exceptions import BusinessException
 from .response import error
 from .codes import CommonCode
-from estrella.common.utils.logger import get_logger
+from estrella.common.logger import get_logger
 
 logger = get_logger(__name__)
 
