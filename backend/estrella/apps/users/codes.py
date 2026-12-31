@@ -20,3 +20,5 @@ class UserCode(BaseCode):
     # ==================== 用户创建 ====================
     USERNAME_EXISTS = (11001, "用户名已存在", status.HTTP_409_CONFLICT)
     EMAIL_EXISTS = (11002, "邮箱已存在", status.HTTP_409_CONFLICT)
+    # ==================== 超级管理员 ====================
+    ROOT_ALREADY_EXISTS = (11003, "超级管理员已存在，不能重复初始化", status.HTTP_409_CONFLICT)

@@ -6,8 +6,9 @@
 @Desc : 用户服务层
 """
 
-from .user import create_user
+from .user import create_user, create_root
 
 __all__ = [
     "create_user",
+    "create_root",
 ]

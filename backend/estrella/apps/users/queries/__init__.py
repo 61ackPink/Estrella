@@ -6,9 +6,10 @@
 @Desc : 用户查询层
 """
 
-from .user import email_exists, username_exists
+from .user import email_exists, root_exists, username_exists
 
 __all__ = [
     "username_exists",
     "email_exists",
+    "root_exists",
 ]

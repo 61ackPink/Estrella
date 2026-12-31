@@ -13,7 +13,11 @@ from estrella.common.responses import BusinessException, CommonCode
 
 from estrella.apps.users.codes import UserCode
 from estrella.apps.users.models import User, UserProfile
-from estrella.apps.users.queries import email_exists, username_exists
+from estrella.apps.users.queries import (
+    email_exists,
+    username_exists,
+    root_exists,
+)
 from estrella.apps.users.validators import (
     validate_email,
     validate_nickname,
@@ -138,4 +142,24 @@ def create_user(
         nickname=nickname,
         status=User.Status.ACTIVE,
         is_root=False,
+    )
+
+
+def create_root(
+        *,
+        username: str,
+        email: str,
+        password: str,
+) -> User:
+    """初始化首位超级管理员"""
+
+    if root_exists():
+        raise BusinessException(UserCode.ROOT_ALREADY_EXISTS)
+
+    return _create_user(
+        username=username,
+        email=email,
+        password=password,
+        status=User.Status.ACTIVE,
+        is_root=True,
     )

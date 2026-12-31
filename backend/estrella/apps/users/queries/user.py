@@ -17,3 +17,7 @@ def username_exists(username: str) -> bool:
 def email_exists(email: str) -> bool:
     """判断邮箱是否已存在"""
     return User.objects.filter(email=email).exists()
+
+def root_exists() -> bool:
+    """判断是否已存在超级管理员"""
+    return User.objects.filter(is_root=True).exists()
