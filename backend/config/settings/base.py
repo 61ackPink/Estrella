@@ -28,6 +28,7 @@ INSTALLED_APPS = [
     "rest_framework",
 
     # Estrella 基础应用
+    "estrella.apps.users.apps.UsersConfig",
 
     # 业务扩展应用
 ]
